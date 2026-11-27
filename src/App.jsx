@@ -1,36 +1,25 @@
 import "./App.css";
-import { useState } from "react";
-import Login from "./components/Login";
-import DailylogList from "./components/dailylog/DailylogList";
-import CreateDailylog from "./components/dailylog/CreateDailylog";
-import SearchEngine from "./components/SeachEngine";
+import { BrowserRouter, Routes, Route } from "react-router";
+import Layout from "./components/Layout";
+import History from "./pages/History.jsx";
+import Dailylog from "./pages/Dailylog.jsx";
+import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
 function App() {
 
-    const [dailyLogs, setDailyLogs] = useState([
-        {
-            id: 1,
-            date: "2026-12-12",
-            calories: 2800,
-        },
-        {
-            id: 2,
-            date: "2025-12-14",
-            calories: 5000,
-        },
-    ]);
-
-    function addDailyLog(newLog) {
-        setDailyLogs([...dailyLogs, newLog]);
-    }
-
     return (
-        <div>
-            <Login />
-            <SearchEngine/>
-            <CreateDailylog onCreate={addDailyLog} />
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="dailylog" element={<Dailylog />} />
+          <Route path="history" element={<History />} />
+          <Route path="about" element={<About />} />
 
-            <DailylogList dailylogs={dailyLogs} />
-        </div>
+        </Route>
+      </Routes>
+    </BrowserRouter>
+        
     );
 }
 
