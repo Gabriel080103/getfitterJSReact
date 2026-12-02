@@ -24,6 +24,13 @@ function Layout() {
           {location.pathname !== "/about" && (
             <NavLink to="/about"> Om getFitter</NavLink>
           )}
+          {location.pathname !== "/login" && (
+            <NavLink to="/login"> Login</NavLink>
+          )}
+          {location.pathname !== "/signUp" && (
+            <NavLink to="/signUp"> Sign Up</NavLink>
+          )}
+
 
         </nav>
       </header>
