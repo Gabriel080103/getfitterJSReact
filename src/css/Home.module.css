@@ -1,0 +1,26 @@
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    min-height: 120px;
+}
+
+.wideCard {
+    grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .wideCard {
+        grid-column: span 1;
+    }
+}

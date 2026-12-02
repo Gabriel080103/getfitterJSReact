@@ -1,0 +1,77 @@
+
+.dailylogPage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.dailylogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dailylogHeader h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.createButton {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.createButton:hover {
+    background-color: #1d4ed8;
+}
+
+.dailylogList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dailylogCard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+    background-color: #f3f4f6;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.dailylogCard h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.dailylogCard p {
+    margin: 0;
+    color: #555;
+}
+
+.calories {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+@media (max-width: 600px) {
+    .dailylogList {
+        grid-template-columns: 1fr;
+    }
+
+    .dailylogHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
