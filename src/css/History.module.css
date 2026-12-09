@@ -6,63 +6,56 @@
     gap: 25px;
 }
 
-.historyHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
 .historyHeader h1 {
     margin: 0;
     font-size: 2rem;
 }
 
+.historyHeader p {
+    color: #888;
+    margin-top: 8px;
+}
+
 .historyList {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .historyCard {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 25px;
+    padding: 22px;
     background-color: #f3f4f6;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
 }
 
 .historyDate {
+    font-size: 1.2rem;
     font-weight: bold;
-    font-size: 1.1rem;
+    margin: 0 0 18px;
 }
 
-.historyCalories {
-    text-align: right;
-    font-weight: bold;
-    color: #2563eb;
-    font-size: 1.2rem;
+.historyMeal {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.historyMeal h3 {
+    margin: 0 0 10px;
+}
+
+.historyFood {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
 }
 
 .historyEmpty {
-    padding: 30px;
+    padding: 40px 20px;
     text-align: center;
-    background-color: #f3f4f6;
+    background: #f3f4f6;
     border-radius: 12px;
     color: #666;
-}
-
-@media (max-width: 600px) {
-    .historyCard {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .historyCalories {
-        text-align: left;
-    }
 }
