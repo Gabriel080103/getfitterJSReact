@@ -4,15 +4,26 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: #DFE5EE;
 }
-
-/* Navigation */
 .header {
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
-    background-color: #222;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+}
+/* Navigation */
+.main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: #DFE5EE;
 }
 
 .nav {
@@ -23,8 +34,12 @@
 }
 
 .nav a {
-    color: white;
+    color: rgb(255, 255, 255);
     text-decoration: none;
+    background-color: #285F96;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
 }
 
 /* Sidens indhold */
@@ -42,6 +57,6 @@
     display: flex;
     justify-content: center;
     padding: 20px;
-    background-color: #222;
-    color: white;
+    background-color: #DFE5EE;
+    color: black;
 }

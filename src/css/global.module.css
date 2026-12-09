@@ -1,0 +1,11 @@
+:global(h1) {
+    color: #22354D;
+}
+:global(h2) {
+    color: #22354D;
+}
+
+.generalh2 {
+    margin: 0;
+    color: #ffffff;
+}
