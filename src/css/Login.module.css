@@ -1,0 +1,92 @@
+
+.loginPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 30px 15px;
+}
+
+.loginCard {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+    color: #285F96;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.formGroup label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.formGroup input {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.formGroup input:focus {
+    border-color: #285F96;
+    box-shadow: 0 0 0 2px rgba(40, 95, 150, 0.12);
+}
+
+.submitButton {
+    padding: 14px;
+    background-color: #285F96;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submitButton:hover {
+    background-color: #1d4874;
+}
+
+.bottomText {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+}
+
+.bottomText a {
+    color: #285F96;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.bottomText a:hover {
+    text-decoration: underline;
+}

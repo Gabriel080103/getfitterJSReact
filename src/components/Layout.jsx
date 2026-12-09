@@ -1,49 +1,39 @@
 
-import { NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import styles from "../css/Layout.module.css";
 
 function Layout() {
-    const location = useLocation();
 
     return (
         <div className={styles.layout}>
 
+            {/* HEADER */}
             <header className={styles.header}>
-                <nav className={styles.nav}>
 
-                    {location.pathname !== "/" && (
-                        <NavLink to="/">Hjem</NavLink>
-                    )}
+                <div className={styles.logo}>
+                    <NavLink to="/">getFitter</NavLink>
+                </div>
 
-                    {location.pathname !== "/dailylog" && (
-                        <NavLink to="/dailylog">
-                            Daglige logge
-                        </NavLink>
-                    )}
+               <nav className={styles.nav}>
+    <NavLink to="/">Hjem</NavLink>
+    <NavLink to="/dailylog">Daglige logge</NavLink>
+    <NavLink to="/history">Historik</NavLink>
+    <NavLink to="/about">Om GetFitter</NavLink>
+</nav>
 
-                    {location.pathname !== "/history" && (
-                        <NavLink to="/history">Historik</NavLink>
-                    )}
+<div className={styles.account}>
+    <NavLink to="/login">Login</NavLink>
+    <NavLink to="/signUp">Sign Up</NavLink>
+</div>
 
-                    {location.pathname !== "/about" && (
-                        <NavLink to="/about">Om GetFitter</NavLink>
-                    )}
-
-                    {location.pathname !== "/login" && (
-                        <NavLink to="/login">Login</NavLink>
-                    )}
-
-                    {location.pathname !== "/signUp" && (
-                        <NavLink to="/signUp">Sign Up</NavLink>
-                    )}
-
-                </nav>
             </header>
 
+            {/* MAIN CONTENT */}
             <main className={styles.main}>
                 <Outlet />
             </main>
 
+            {/* FOOTER */}
             <footer className={styles.footer}>
                 <p>© 2026 GetFitter - Din kost, samlet et sted</p>
             </footer>

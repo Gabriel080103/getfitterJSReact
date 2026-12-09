@@ -1,4 +1,6 @@
+
 import SignUpComponent from "../components/SignUpComponent";
+import styles from "../css/SignUp.module.css";
 
 function SignUp() {
     const {
@@ -8,34 +10,45 @@ function SignUp() {
     } = SignUpComponent();
 
     return (
-        <div>
-            <h2>Opret en bruger</h2>
+        <div className={styles.signUpPage}>
+            <div className={styles.signUpCard}>
+                <h1 className={styles.title}>Opret en bruger</h1>
+                <p className={styles.subtitle}>
+                    Bliv en del af GetFitter
+                </p>
 
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label>Username</label>
-                    <input
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                    />
-                </div>
+                <form className={styles.form} onSubmit={handleSubmit}>
+                    <div className={styles.formGroup}>
+                        <label htmlFor="username">Brugernavn</label>
+                        <input
+                            id="username"
+                            type="text"
+                            placeholder="Indtast brugernavn"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div>
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div className={styles.formGroup}>
+                        <label htmlFor="password">Adgangskode</label>
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Indtast adgangskode"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <button type="submit">Opret</button>
+                    <button className={styles.submitButton} type="submit">
+                        Opret bruger
+                    </button>
 
-                {error && <p style={{ color: "red" }}>{error}</p>}
-            </form>
+                    {error && <p className={styles.error}>{error}</p>}
+                </form>
+            </div>
         </div>
     );
 }
