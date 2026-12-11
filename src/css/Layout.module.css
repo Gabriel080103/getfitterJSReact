@@ -101,4 +101,35 @@
     .account {
         justify-content: center;
     }
+
+    .account button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.account button:hover {
+    text-decoration: underline;
+}
+
+
+}
+.account button {
+    text-decoration: none;
+    color: white;
+    background-color: #285F96;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+}
+
+.account button:hover {
+    background-color: #1E4D7A;
 }

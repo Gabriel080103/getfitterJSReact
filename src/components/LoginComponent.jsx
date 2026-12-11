@@ -1,27 +1,47 @@
+
 import { useState } from "react";
-import { login } from "../services/loginAPIFacade.js";
+import { useNavigate } from "react-router";
+import { UseAuth } from "../context/UseAuth";
 
 function LoginComponent() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const { loginUser } = UseAuth();
+    const navigate = useNavigate();
 
     async function handleSubmit(e) {
         e.preventDefault();
 
+        setError("");
+        setLoading(true);
+
         try {
-            const data = await login({
-                username: username,
-                password: password,
+            await loginUser({
+                username,
+                password
             });
 
-            console.log("Login successful", data);
+            navigate("/", { replace: true });
+
         } catch (error) {
             setError(error.message);
+        } finally {
+            setLoading(false);
         }
     }
 
-    return { username, setUsername, password, setPassword, error, handleSubmit };
+    return {
+        username,
+        setUsername,
+        password,
+        setPassword,
+        error,
+        loading,
+        handleSubmit
+    };
 }
 
 export default LoginComponent;

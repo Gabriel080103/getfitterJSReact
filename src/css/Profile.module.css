@@ -1,0 +1,121 @@
+
+.profilePage {
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.profileCard {
+    width: 100%;
+    max-width: 850px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.profileCard h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+}
+
+.description {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.profileCard h2 {
+    margin-top: 30px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 1.2rem;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formGroup label {
+    font-weight: 600;
+    color: #333;
+}
+
+.formGroup input,
+.formGroup select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+    outline: none;
+    border-color: #3478c8;
+}
+
+.saveButton {
+    margin-top: 30px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2878c7;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.saveButton:hover {
+    background-color: #1d5f9f;
+}
+
+.saveButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #fde8e8;
+    color: #a32121;
+}
+
+.success {
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #e4f6e9;
+    color: #176b32;
+}
+
+.message {
+    padding: 30px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .profilePage {
+        padding: 20px 10px;
+    }
+
+    .profileCard {
+        padding: 20px;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+}

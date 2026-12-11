@@ -7,12 +7,14 @@ import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Login from "./pages/Login.jsx"
 import SignUp from "./pages/SignUp.jsx"
-
+import Profile from "./pages/Profile";
+import { AuthProvider } from "./context/AuthContext.jsx";
 
 function App() {
 
     return (
     <BrowserRouter>
+    <AuthProvider>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -21,9 +23,11 @@ function App() {
           <Route path="about" element={<About />} />
           <Route path="signUp" element={<SignUp />} />
           <Route path="login" element={<Login />} />
+          <Route path="/profile" element={<Profile />} />
 
         </Route>
       </Routes>
+      </AuthProvider>
     </BrowserRouter>
         
     );

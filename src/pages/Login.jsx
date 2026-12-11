@@ -4,13 +4,14 @@ import styles from "../css/Login.module.css";
 
 function Login() {
     const {
-        username,
-        setUsername,
-        password,
-        setPassword,
-        error,
-        handleSubmit
-    } = LoginComponent();
+    username,
+    setUsername,
+    password,
+    setPassword,
+    error,
+    loading,
+    handleSubmit
+} = LoginComponent();
 
     return (
         <div className={styles.loginPage}>
@@ -45,9 +46,13 @@ function Login() {
                         />
                     </div>
 
-                    <button className={styles.submitButton} type="submit">
-                        Log ind
-                    </button>
+                    <button
+    className={styles.submitButton}
+    type="submit"
+    disabled={loading}
+>
+    {loading ? "Logger ind..." : "Log ind"}
+</button>
 
                     {error && <p className={styles.error}>{error}</p>}
                 </form>

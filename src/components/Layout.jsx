@@ -1,39 +1,58 @@
 
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useNavigate } from "react-router";
+import { UseAuth } from "../context/UseAuth.js";
 import styles from "../css/Layout.module.css";
 
 function Layout() {
+    const { isLoggedIn, logout } = UseAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout();
+        navigate("/", { replace: true });
+    }
 
     return (
         <div className={styles.layout}>
 
-            {/* HEADER */}
             <header className={styles.header}>
 
                 <div className={styles.logo}>
                     <NavLink to="/">getFitter</NavLink>
                 </div>
 
-               <nav className={styles.nav}>
-    <NavLink to="/">Hjem</NavLink>
-    <NavLink to="/dailylog">Daglige logge</NavLink>
-    <NavLink to="/history">Historik</NavLink>
-    <NavLink to="/about">Om GetFitter</NavLink>
-</nav>
+                <nav className={styles.nav}>
+                    <NavLink to="/">Hjem</NavLink>
+                    <NavLink to="/dailylog">Daglige logge</NavLink>
+                    <NavLink to="/history">Historik</NavLink>
+                    <NavLink to="/about">Om GetFitter</NavLink>
+                    {isLoggedIn && (
+                        <NavLink to="/profile">Min profil</NavLink>
+                    )}
+                </nav>
 
-<div className={styles.account}>
-    <NavLink to="/login">Login</NavLink>
-    <NavLink to="/signUp">Sign Up</NavLink>
-</div>
+                <div className={styles.account}>
+                    {isLoggedIn ? (
+                        <button
+                            type="button"
+                            onClick={handleLogout}
+                        >
+                            Log ud
+                        </button>
+                    ) : (
+                        <>
+                            <NavLink to="/login">Log ind</NavLink>
+                            <NavLink to="/signUp">Opret bruger</NavLink>
+                        </>
+                    )}
+                </div>
 
             </header>
 
-            {/* MAIN CONTENT */}
             <main className={styles.main}>
                 <Outlet />
             </main>
 
-            {/* FOOTER */}
             <footer className={styles.footer}>
                 <p>© 2026 GetFitter - Din kost, samlet et sted</p>
             </footer>
