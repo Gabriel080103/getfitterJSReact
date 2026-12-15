@@ -184,6 +184,21 @@
     border-bottom: 1px solid #E5E7EB;
 }
 
+.searchResult > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    background-color: #F8FAFC;
+    border-radius: 7px;
+    color: #22354D;
+    cursor: pointer;
+}
+
+.searchResult > div:hover {
+    background-color: #E8EEF5;
+}
+
 .searchResult small {
     font-size: 10px;
     color: #64748b;
@@ -243,7 +258,26 @@
     font-size: 13px;
     line-height: 1.5;
 }
+.searchResult > div strong {
+    color: #22354D !important;
+}
 
+.searchResult > div span {
+    color: #64748b !important;
+}
+
+.searchResult > div {
+    color: #22354D !important;
+}
+.foodName {
+    color: #22354D;
+    font-size: 14px;
+}
+
+.foodBrand {
+    color: #64748b;
+    font-size: 11px;
+}
 /* RESPONSIVE DESIGN */
 @media (max-width: 800px) {
 
@@ -259,7 +293,9 @@
     .date {
         align-items: flex-start;
     }
+    
 }
+
 
 @media (max-width: 450px) {
 
@@ -270,4 +306,5 @@
     .formFields {
         flex-direction: column;
     }
+    
 }

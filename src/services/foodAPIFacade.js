@@ -1,0 +1,66 @@
+const API_BASE_URL = "http://localhost:7070/api";
+const TOKEN_KEY = "jwtToken";
+
+// Søg efter mad via Open Food Facts
+export async function searchFood(search) {
+    const token = localStorage.getItem(TOKEN_KEY);
+
+    const response = await fetch(
+        `${API_BASE_URL}/food?search=${encodeURIComponent(search)}`,
+        {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Kunne ikke søge efter mad");
+    }
+
+    return await response.json();
+}
+
+// Gem mad i vores egen database
+export async function saveFood(food) {
+    const token = localStorage.getItem(TOKEN_KEY);
+
+    const response = await fetch(`${API_BASE_URL}/food`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(food)
+    });
+
+    if (!response.ok) {
+        throw new Error("Kunne ikke gemme mad");
+    }
+    
+
+    return await response.json();
+}
+
+export async function addFoodToDailyLog(mealName, foodId, gram) {
+    const token = localStorage.getItem(TOKEN_KEY);
+
+    const response = await fetch(`${API_BASE_URL}/dailylogs/food`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            mealName: mealName,
+            foodId: foodId,
+            gram: Number(gram)
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error("Kunne ikke tilføje mad til dagens dagbog");
+    }
+
+    return await response.json();
+}
