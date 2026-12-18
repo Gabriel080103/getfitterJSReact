@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:7070/api";
+const API_BASE_URL = "https://api.getfitter.dk/api";
 const TOKEN_KEY = "jwtToken";
 
 // Søg efter mad via Open Food Facts
