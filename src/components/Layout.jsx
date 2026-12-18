@@ -23,7 +23,6 @@ function Layout() {
 
                 <nav className={styles.nav}>
                     <NavLink to="/">Hjem</NavLink>
-                    <NavLink to="/dailylog">Daglige logge</NavLink>
                     <NavLink to="/history">Historik</NavLink>
                     <NavLink to="/about">Om GetFitter</NavLink>
                     {isLoggedIn && (

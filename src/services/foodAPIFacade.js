@@ -1,6 +1,24 @@
 const API_BASE_URL = "https://api.getfitter.dk/api";
 const TOKEN_KEY = "jwtToken";
 
+
+export async function deleteFoodAmount(foodAmountId) {
+    const token = localStorage.getItem(TOKEN_KEY);
+
+    const response = await fetch(
+        `${API_BASE_URL}/meals/food/${foodAmountId}`,
+        {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Kunne ikke slette madvaren");
+    }
+}
 // Søg efter mad via Open Food Facts
 export async function searchFood(search) {
     const token = localStorage.getItem(TOKEN_KEY);
@@ -78,4 +96,6 @@ export async function getDailyLogs() {
     }
 
     return await response.json();
+
+    
 }
