@@ -64,3 +64,18 @@ export async function addFoodToDailyLog(mealName, foodId, gram) {
 
     return await response.json();
 }
+export async function getDailyLogs() {
+    const token = localStorage.getItem(TOKEN_KEY);
+
+    const response = await fetch(`${API_BASE_URL}/dailylogs`, {
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Kunne ikke hente dagens måltider");
+    }
+
+    return await response.json();
+}
