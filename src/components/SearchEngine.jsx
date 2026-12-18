@@ -5,7 +5,7 @@ import {
   addFoodToDailyLog,
 } from "../services/foodAPIFacade";
 
-function SearchEngine() {
+function SearchEngine({ onFoodAdded }) {
   const [search, setSearch] = useState("");
   const [foods, setFoods] = useState([]);
   const [selectedFood, setSelectedFood] = useState(null);
@@ -67,6 +67,9 @@ function SearchEngine() {
       await addFoodToDailyLog(mealName, savedFood.foodId, Number(gram));
 
       setMessage("Madvaren er tilføjet!");
+      if (onFoodAdded) {
+        await onFoodAdded();
+      }
       setSelectedFood(null);
       setGram(100);
     } catch (error) {
