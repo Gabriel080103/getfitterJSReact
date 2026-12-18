@@ -5,7 +5,7 @@ const TOKEN_KEY = "jwtToken";
 export async function getAllDailyLogs() {
     const token = localStorage.getItem(TOKEN_KEY);
 
-    const response = await fetch(`${API_BASE_URL}/api/dailylogs`, {
+    const response = await fetch(`${API_BASE_URL}/dailylogs`, {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`,

@@ -5,7 +5,7 @@ const TOKEN_KEY = "jwtToken";
 export async function getAllMeals() {
     const token = localStorage.getItem(TOKEN_KEY);
 
-    const response = await fetch(`${API_BASE_URL}/api/meals`, {
+    const response = await fetch(`${API_BASE_URL}/meals`, {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`,
