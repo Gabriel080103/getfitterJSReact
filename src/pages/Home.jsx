@@ -2,12 +2,22 @@ import { useEffect, useState } from "react";
 import styles from "../css/Home.module.css";
 import SearchEngine from "../components/SearchEngine.jsx";
 import { getDailyLogs } from "../services/foodAPIFacade";
+import { deleteFoodAmount } from "../services/foodAPIFacade";
 
 function Home() {
   const [dailyLog, setDailyLog] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+
+  async function handleDeleteFood(foodAmountId) {
+  try {
+    await deleteFoodAmount(foodAmountId);
+    await loadDailyLog();
+  } catch (error) {
+    setError(error.message);
+  }
+}
   async function loadDailyLog() {
     try {
       setError("");
@@ -59,7 +69,6 @@ function Home() {
 
         <div className={styles.date}>
           <p>{formattedDate}</p>
-          <button>Vælg dato</button>
         </div>
       </section>
 
@@ -85,11 +94,19 @@ function Home() {
               <div className={styles.foodList}>
                 {meal.foodAmounts.map((food) => (
                   <div className={styles.foodRow} key={food.id}>
-                    <span>{food.foodName}</span>
-                    <span>
-                      {food.amount} g · {food.calories} kcal
-                    </span>
-                  </div>
+  <span>{food.foodName}</span>
+
+  <span>
+    {food.amount} g · {food.calories} kcal
+  </span>
+
+  <button
+    onClick={() => handleDeleteFood(food.id)}
+    className={styles.deleteButton}
+  >
+    Slet
+  </button>
+</div>
                 ))}
               </div>
 

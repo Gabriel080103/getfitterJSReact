@@ -1,5 +1,8 @@
 
-/* Hele forsiden */
+/* ========================================
+   GENERELT LAYOUT
+======================================== */
+
 .page {
     width: 100%;
     display: flex;
@@ -7,7 +10,10 @@
     gap: 30px;
 }
 
-/* Intro-sektion */
+/* ========================================
+   INTRO-SEKTION
+======================================== */
+
 .intro {
     display: flex;
     justify-content: space-between;
@@ -16,15 +22,16 @@
 }
 
 .eyebrow {
-    font-size: 11px;
-    color: #285F96;
-    font-weight: bold;
     margin-bottom: 8px;
+    color: #285F96;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .intro h1 {
-    font-size: 28px;
     margin-bottom: 8px;
+    color: #22354D;
+    font-size: 28px;
 }
 
 .intro p {
@@ -40,14 +47,17 @@
 }
 
 .date button {
+    padding: 10px 18px;
     background-color: white;
     border: none;
-    padding: 10px 18px;
     border-radius: 7px;
     cursor: pointer;
 }
 
-/* HOVEDLAYOUT - CSS GRID */
+/* ========================================
+   HOVEDLAYOUT - CSS GRID
+======================================== */
+
 .contentGrid {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(260px, 0.8fr);
@@ -55,7 +65,10 @@
     align-items: start;
 }
 
-/* VENSTRE KOLONNE - FLEXBOX */
+/* ========================================
+   MÅLTIDER - FLEXBOX
+======================================== */
+
 .mealsColumn {
     display: flex;
     flex-direction: column;
@@ -66,31 +79,30 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
 .sectionHeader span {
-    font-size: 12px;
     color: #64748b;
+    font-size: 12px;
 }
 
-/* MÅLTIDSKORT */
 .mealCard {
     display: flex;
     flex-direction: column;
-    background-color: white;
-    padding: 18px;
-    border-radius: 10px;
     gap: 12px;
+    padding: 18px;
+    background-color: white;
+    border-radius: 10px;
 }
 
 .mealCard h3 {
+    padding-bottom: 12px;
     color: #22354D;
     font-size: 16px;
-    padding-bottom: 12px;
     border-bottom: 1px solid #E5E7EB;
 }
 
-/* MADVARER - FLEXBOX */
 .foodList {
     display: flex;
     flex-direction: column;
@@ -101,6 +113,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     font-size: 13px;
 }
 
@@ -108,11 +121,11 @@
     color: #64748b;
 }
 
-/* FOOTER I MÅLTIDSKORT */
 .mealFooter {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     padding-top: 12px;
     border-top: 1px solid #E5E7EB;
 }
@@ -125,34 +138,45 @@
 }
 
 .mealFooter span {
-    font-size: 11px;
     color: #64748b;
+    font-size: 11px;
 }
 
 .createMeal {
     width: 100%;
     padding: 12px;
-    border: none;
-    border-radius: 8px;
     background-color: #E5EFFB;
     color: #285F96;
+    border: none;
+    border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-/* HØJRE KOLONNE - FLEXBOX */
+.createMeal:hover {
+    background-color: #d5e5f7;
+}
+
+/* ========================================
+   SIDEBAR - FLEXBOX
+======================================== */
+
 .sidebar {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/* TILFØJ MAD */
+/* ========================================
+   TILFØJ MAD
+======================================== */
+
 .addFood {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    background-color: white;
     padding: 20px;
+    background-color: white;
     border-radius: 10px;
 }
 
@@ -168,14 +192,77 @@
 .addFood input,
 .addFood select {
     width: 100%;
+    min-width: 0;
     padding: 10px;
+    background-color: white;
     border: 1px solid #E5E7EB;
     border-radius: 7px;
-    background-color: white;
-    min-width: 0;
+    box-sizing: border-box;
 }
 
-/* SØGERESULTAT */
+/* ========================================
+   SØGEFELT OG SØGEKNAP
+======================================== */
+
+.searchForm {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.searchForm input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    background-color: #F8FAFC;
+    border: 1px solid #DCE3EB;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.searchForm input:focus {
+    background-color: white;
+    border-color: #285F96;
+    box-shadow: 0 0 0 3px rgba(40, 95, 150, 0.12);
+}
+
+.searchForm .searchButton {
+    min-width: 85px;
+    height: 44px;
+    padding: 0 20px;
+    background-color: #285F96;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.searchForm .searchButton:hover:not(:disabled) {
+    background-color: #1F4D7A;
+    transform: translateY(-1px);
+}
+
+.searchForm .searchButton:active {
+    transform: translateY(0);
+}
+
+.searchForm .searchButton:disabled {
+    background-color: #9BAFC3;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   SØGERESULTATER
+======================================== */
+
 .searchResult {
     display: flex;
     flex-direction: column;
@@ -199,76 +286,73 @@
     background-color: #E8EEF5;
 }
 
-.searchResult small {
-    font-size: 10px;
-    color: #64748b;
-}
-
 .searchResult strong {
     color: #22354D;
     font-size: 14px;
 }
 
 .searchResult span {
-    font-size: 11px;
     color: #64748b;
+    font-size: 11px;
 }
 
-/* FORMULARFELTER - FLEXBOX */
-.formFields {
+.searchResult small {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.searchResultCard {
     display: flex;
-    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 8px 0;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #DCE3EB;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.formFields label {
+.searchResultCard:hover {
+    background-color: #F5F9FD;
+    border-color: #285F96;
+}
+
+.searchResultCard > div:first-child {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    flex: 1;
+    gap: 5px;
     min-width: 0;
+}
+
+.searchResultCard strong {
+    color: #22354D;
+    font-size: 14px;
+}
+
+.searchResultCard span {
+    color: #718096;
     font-size: 12px;
 }
 
-/* TILFØJ KNAP */
-.addButton {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 7px;
-    background-color: #285F96;
-    color: white;
-    cursor: pointer;
+.selectedFood {
+    background-color: #EAF3FB;
+    border: 2px solid #285F96;
 }
 
-/* TIP */
-.tip {
-    background-color: #E5EFFB;
-    padding: 20px;
-    border-radius: 10px;
-}
-
-.tip h3 {
+.foodCalories {
     color: #285F96;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-.tip p {
-    color: #64748b;
     font-size: 13px;
-    line-height: 1.5;
-}
-.searchResult > div strong {
-    color: #22354D !important;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.searchResult > div span {
-    color: #64748b !important;
-}
+/* ========================================
+   MADVARE OG MÆNGDE
+======================================== */
 
-.searchResult > div {
-    color: #22354D !important;
-}
 .foodName {
     color: #22354D;
     font-size: 14px;
@@ -278,9 +362,79 @@
     color: #64748b;
     font-size: 11px;
 }
-/* RESPONSIVE DESIGN */
-@media (max-width: 800px) {
 
+.formFields {
+    display: flex;
+    gap: 10px;
+}
+
+.formFields label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12px;
+}
+
+/* ========================================
+   KNAPPER
+======================================== */
+
+.addButton {
+    width: 100%;
+    padding: 12px;
+    background-color: #285F96;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.addButton:hover {
+    background-color: #1F4D7A;
+}
+
+.deleteButton {
+    background: none;
+    border: none;
+    color: #DC2626;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.deleteButton:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   TIP
+======================================== */
+
+.tip {
+    padding: 20px;
+    background-color: #E5EFFB;
+    border-radius: 10px;
+}
+
+.tip h3 {
+    margin-bottom: 12px;
+    color: #285F96;
+    font-size: 15px;
+}
+
+.tip p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 800px) {
     .contentGrid {
         grid-template-columns: 1fr;
     }
@@ -293,12 +447,9 @@
     .date {
         align-items: flex-start;
     }
-    
 }
 
-
 @media (max-width: 450px) {
-
     .intro h1 {
         font-size: 23px;
     }
@@ -306,5 +457,52 @@
     .formFields {
         flex-direction: column;
     }
-    
+
+    .searchForm {
+        gap: 6px;
+    }
+
+    .searchForm .searchButton {
+        min-width: 70px;
+        padding: 0 14px;
+    }
+
+    .searchResultCard {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .foodCalories {
+        font-size: 11px;
+    }
+}
+
+
+/* SCROLLBAR TIL SØGERESULTATER */
+.searchResults {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Scrollbar */
+.searchResults::-webkit-scrollbar {
+    width: 6px;
+}
+
+.searchResults::-webkit-scrollbar-track {
+    background-color: #F1F5F9;
+    border-radius: 10px;
+}
+
+.searchResults::-webkit-scrollbar-thumb {
+    background-color: #B8C7D8;
+    border-radius: 10px;
+}
+
+.searchResults::-webkit-scrollbar-thumb:hover {
+    background-color: #285F96;
 }

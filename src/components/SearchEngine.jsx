@@ -1,9 +1,11 @@
+
 import { useState } from "react";
 import {
   searchFood,
   saveFood,
   addFoodToDailyLog,
 } from "../services/foodAPIFacade";
+import styles from "../css/Home.module.css";
 
 function SearchEngine({ onFoodAdded }) {
   const [search, setSearch] = useState("");
@@ -19,9 +21,7 @@ function SearchEngine({ onFoodAdded }) {
   async function handleSearch(event) {
     event.preventDefault();
 
-    if (!search.trim()) {
-      return;
-    }
+    if (!search.trim()) return;
 
     try {
       setError("");
@@ -60,16 +60,20 @@ function SearchEngine({ onFoodAdded }) {
       setError("");
       setMessage("");
 
-      // Gem madvaren i vores database
       const savedFood = await saveFood(selectedFood);
 
-      // Tilføj madvaren til dagens DailyLog
-      await addFoodToDailyLog(mealName, savedFood.foodId, Number(gram));
+      await addFoodToDailyLog(
+        mealName,
+        savedFood.foodId,
+        Number(gram)
+      );
 
       setMessage("Madvaren er tilføjet!");
+
       if (onFoodAdded) {
         await onFoodAdded();
       }
+
       setSelectedFood(null);
       setGram(100);
     } catch (error) {
@@ -77,12 +81,15 @@ function SearchEngine({ onFoodAdded }) {
     }
   }
 
+  // Beregn kalorier
+  const calories = selectedFood?.nutriments?.["energy-kcal_100g"];
+
   return (
     <div>
       <h2>Tilføj mad</h2>
 
       {/* Søgefelt */}
-      <form onSubmit={handleSearch}>
+      <form onSubmit={handleSearch} className={styles.searchForm}>
         <input
           type="text"
           placeholder="Søg efter mad..."
@@ -96,46 +103,67 @@ function SearchEngine({ onFoodAdded }) {
           }}
         />
 
-        <button type="submit" disabled={loading}>
+        <button
+          type="submit"
+          className={styles.searchButton}
+          disabled={loading}
+        >
           {loading ? "Søger..." : "Søg"}
         </button>
       </form>
 
+      {/* Fejl og beskeder */}
       {error && <p>{error}</p>}
       {message && <p>{message}</p>}
 
       {/* Søgeresultater */}
       {loading && <p>Søger efter madvarer...</p>}
 
-      {foods.map((food) => (
-        <div
-          key={food.code}
-          onClick={() => setSelectedFood(food)}
-          style={{
-            cursor: "pointer",
-            padding: "10px",
-            margin: "5px 0",
-            border:
+      <div className={styles.searchResults}>
+        {foods.slice(0, 20).map((food) => (
+          <div
+            key={food.code}
+            className={`${styles.searchResultCard} ${
               selectedFood?.code === food.code
-                ? "2px solid #285F96"
-                : "1px solid #ccc",
-            borderRadius: "8px",
-            backgroundColor:
-              selectedFood?.code === food.code ? "#e5f0fa" : "white",
-          }}
-        >
-          <strong>{food.product_name}</strong>
-          <span style={{ display: "block" }}>
-            {food.brands || "Fra Open Food Facts"}
-          </span>
-        </div>
-      ))}
+                ? styles.selectedFood
+                : ""
+            }`}
+            onClick={() => setSelectedFood(food)}
+          >
+            <div>
+              <strong>{food.product_name || "Ukendt madvare"}</strong>
+              <span>{food.brands || "Fra Open Food Facts"}</span>
+            </div>
+
+            <div className={styles.foodCalories}>
+              {food.nutriments?.["energy-kcal_100g"] != null
+                ? `${Math.round(food.nutriments["energy-kcal_100g"])} kcal / 100 g`
+                : "Kalorier ikke oplyst"}
+            </div>
+          </div>
+        ))}
+      </div>
 
       {/* Valgt madvare */}
       {selectedFood && (
         <div>
           <h3>{selectedFood.product_name}</h3>
 
+          <p>
+            Kalorier pr. 100 g:{" "}
+            {calories != null
+              ? `${Math.round(calories)} kcal`
+              : "Ikke oplyst"}
+          </p>
+
+          <p>
+            Kalorier i valgt mængde:{" "}
+            {calories != null
+              ? `${Math.round((calories * Number(gram)) / 100)} kcal`
+              : "Ikke oplyst"}
+          </p>
+
+          {/* Mængde */}
           <label>
             Mængde i gram
             <input
@@ -146,6 +174,7 @@ function SearchEngine({ onFoodAdded }) {
             />
           </label>
 
+          {/* Måltid */}
           <label>
             Måltid
             <select
@@ -159,7 +188,13 @@ function SearchEngine({ onFoodAdded }) {
             </select>
           </label>
 
-          <button onClick={handleSave}>Gem mad</button>
+          {/* Gem mad */}
+          <button
+            className={styles.addButton}
+            onClick={handleSave}
+          >
+            Gem mad
+          </button>
         </div>
       )}
     </div>
