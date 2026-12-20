@@ -1,7 +1,5 @@
 
-/* ========================================
-   GENERELT LAYOUT
-======================================== */
+/* GENERELT LAYOUT */
 
 .page {
     width: 100%;
@@ -10,9 +8,7 @@
     gap: 30px;
 }
 
-/* ========================================
-   INTRO-SEKTION
-======================================== */
+/* INTRO-SEKTION*/
 
 .intro {
     display: flex;
@@ -54,9 +50,7 @@
     cursor: pointer;
 }
 
-/* ========================================
-   HOVEDLAYOUT - CSS GRID
-======================================== */
+/* HOVEDLAYOUT*/
 
 .contentGrid {
     display: grid;
@@ -65,9 +59,7 @@
     align-items: start;
 }
 
-/* ========================================
-   MÅLTIDER - FLEXBOX
-======================================== */
+/* MÅLTIDER*/
 
 .mealsColumn {
     display: flex;
@@ -157,9 +149,7 @@
     background-color: #d5e5f7;
 }
 
-/* ========================================
-   SIDEBAR - FLEXBOX
-======================================== */
+/*SIDEBAR*/
 
 .sidebar {
     display: flex;
@@ -167,9 +157,7 @@
     gap: 15px;
 }
 
-/* ========================================
-   TILFØJ MAD
-======================================== */
+/*TILFØJ MAD*/
 
 .addFood {
     display: flex;
@@ -200,9 +188,7 @@
     box-sizing: border-box;
 }
 
-/* ========================================
-   SØGEFELT OG SØGEKNAP
-======================================== */
+/* SØGEFELT OG SØGEKNAP */
 
 .searchForm {
     display: flex;
@@ -259,9 +245,7 @@
     cursor: not-allowed;
 }
 
-/* ========================================
-   SØGERESULTATER
-======================================== */
+/* SØGERESULTATER */
 
 .searchResult {
     display: flex;
@@ -349,9 +333,7 @@
     white-space: nowrap;
 }
 
-/* ========================================
-   MADVARE OG MÆNGDE
-======================================== */
+/* MADVARE OG MÆNGDE*/
 
 .foodName {
     color: #22354D;
@@ -377,9 +359,7 @@
     font-size: 12px;
 }
 
-/* ========================================
-   KNAPPER
-======================================== */
+/* KNAPPER */
 
 .addButton {
     width: 100%;
@@ -408,9 +388,7 @@
     text-decoration: underline;
 }
 
-/* ========================================
-   TIP
-======================================== */
+/* TIP */
 
 .tip {
     padding: 20px;
@@ -430,9 +408,7 @@
     line-height: 1.5;
 }
 
-/* ========================================
-   RESPONSIVE DESIGN
-======================================== */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 800px) {
     .contentGrid {

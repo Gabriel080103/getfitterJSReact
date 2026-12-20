@@ -15,8 +15,6 @@ const emptyProfile = {
     dailyProteinGoal: ""
 };
 
-// Backend sender LocalDate som [år, måned, dag] ved GET.
-// HTML date-input forventer formatet YYYY-MM-DD.
 function formatBirthDate(date) {
     if (!date) return "";
 

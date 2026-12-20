@@ -53,10 +53,9 @@ export async function saveFood(food) {
     });
 
     if (!response.ok) {
-        throw new Error("Kunne ikke gemme mad");
-    }
-    
-
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || "Kunne ikke søge efter mad");
+}
     return await response.json();
 }
 

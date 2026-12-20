@@ -18,8 +18,9 @@ export async function login(credentials) {
     });
 
     if (!response.ok) {
-        throw new Error(`Login fejlede: ${response.status}`);
-    }
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || "Login fejlede");
+}
 
     const data = await response.json();
 
