@@ -1,4 +1,3 @@
-
 import { NavLink, Outlet, useNavigate } from "react-router";
 import { UseAuth } from "../context/UseAuth.js";
 import styles from "../css/Layout.module.css";
@@ -23,7 +22,6 @@ function Layout() {
 
                 <nav className={styles.nav}>
                     <NavLink to="/">Hjem</NavLink>
-                    <NavLink to="/dailylog">Daglige logge</NavLink>
                     <NavLink to="/history">Historik</NavLink>
                     <NavLink to="/about">Om GetFitter</NavLink>
                     {isLoggedIn && (

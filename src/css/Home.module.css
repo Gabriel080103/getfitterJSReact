@@ -308,3 +308,56 @@
     }
     
 }
+
+.guestActions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.guestButton,
+.guestButtonSecondary {
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.guestButton {
+    background-color: #285F96;
+    color: white;
+}
+
+.guestButton:hover {
+    background-color: #22354D;
+}
+
+.guestButtonSecondary {
+    background-color: #E5EFFB;
+    color: #285F96;
+}
+
+.guestButtonSecondary:hover {
+    background-color: #d3e3f5;
+}
+
+.guestActions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.intro:has(.guestActions) {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 60vh;
+}
+
+.intro:has(.guestActions) > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

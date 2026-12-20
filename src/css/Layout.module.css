@@ -57,21 +57,52 @@
     gap: 10px;
 }
 
-.account a {
+.account a,
+.account button {
     text-decoration: none;
     color: white;
     background-color: #285F96;
     padding: 10px 16px;
     border-radius: 8px;
     font-size: 13px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
 }
 
-/* MAIN */
+.account a:hover,
+.account button:hover {
+    background-color: #1E4D7A;
+}
+
+/* MAIN - BAGGRUNDSBILLEDE */
 .main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     flex: 1;
     width: 100%;
     padding: 35px 5%;
     background-color: #F3F6FA;
+}
+
+.main::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(243, 246, 250, 0.65),
+            rgba(243, 246, 250, 0.65)
+        ),
+        url("/images/billede-frontend-baggrund.jpg");
+
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
 }
 
 /* FOOTER */
@@ -87,7 +118,6 @@
 
 /* RESPONSIVE */
 @media (max-width: 800px) {
-
     .header {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -101,35 +131,4 @@
     .account {
         justify-content: center;
     }
-
-    .account button {
-    background: none;
-    border: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    padding: 0;
-}
-
-.account button:hover {
-    text-decoration: underline;
-}
-
-
-}
-.account button {
-    text-decoration: none;
-    color: white;
-    background-color: #285F96;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background-color 0.2s;
-}
-
-.account button:hover {
-    background-color: #1E4D7A;
 }

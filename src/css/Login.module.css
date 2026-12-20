@@ -90,3 +90,28 @@
 .bottomText a:hover {
     text-decoration: underline;
 }
+
+.signUpPrompt {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #E5E7EB;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.signUpPrompt p {
+    margin-bottom: 6px;
+}
+
+.signUpPrompt a {
+    color: #285F96;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.signUpPrompt a:hover {
+    color: #1E4D7A;
+    text-decoration: underline;
+}
