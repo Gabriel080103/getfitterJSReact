@@ -1,5 +1,5 @@
-const API_BASE_URL = "http://localhost:7070";
-const apiLogin = "/api/auth/login";
+const API_BASE_URL = "https://api.getfitter.dk/api";
+const apiLogin = "/auth/login";
 const TOKEN_KEY = "jwtToken";
 
 function saveJwtToken(jwt) {

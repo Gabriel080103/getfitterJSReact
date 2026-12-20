@@ -1,6 +1,6 @@
 //import {login} from "services/loginAPIFacade.js"
-const API_BASE_URL = "http://localhost:7070"
-const signUpAPI = "/api/users"
+const API_BASE_URL = "https://api.getfitter.dk/api"
+const signUpAPI = "/users"
 async function signUp(credentials) {
   const response = await fetch(API_BASE_URL + signUpAPI, {
     method: "POST",

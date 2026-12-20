@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import styles from "../css/Home.module.css";
 import SearchEngine from "../components/SearchEngine.jsx";
-import { getDailyLogs } from "../services/foodAPIFacade";
+import { getDailyLogs, deleteFoodAmount } from "../services/foodAPIFacade";
 import { UseAuth } from "../context/UseAuth.js";
 import { NavLink } from "react-router";
 
@@ -38,6 +38,15 @@ function Home() {
     }
   }
 
+  async function handleDeleteFood(foodAmountId) {
+    try {
+      await deleteFoodAmount(foodAmountId);
+      await loadDailyLog();
+    } catch (error) {
+      setError(error.message);
+    }
+  }
+
   useEffect(() => {
     if (isLoggedIn) {
       setLoading(true);
@@ -62,7 +71,6 @@ function Home() {
     <div className={styles.page}>
 
       {!isLoggedIn ? (
-
         // VISNING FOR IKKE-LOGGEDE BRUGERE
         <section className={styles.intro}>
           <div>
@@ -88,7 +96,6 @@ function Home() {
         </section>
 
       ) : (
-
         // VISNING FOR LOGGEDE BRUGERE
         <>
           <section className={styles.intro}>
@@ -128,9 +135,17 @@ function Home() {
                     {meal.foodAmounts.map((food) => (
                       <div className={styles.foodRow} key={food.id}>
                         <span>{food.foodName}</span>
+
                         <span>
                           {food.amount} g · {food.calories} kcal
                         </span>
+
+                        <button
+                          onClick={() => handleDeleteFood(food.id)}
+                          className={styles.deleteButton}
+                        >
+                          Slet
+                        </button>
                       </div>
                     ))}
                   </div>

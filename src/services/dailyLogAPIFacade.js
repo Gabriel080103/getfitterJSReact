@@ -1,11 +1,11 @@
 
-const API_BASE_URL = "http://localhost:7070";
+const API_BASE_URL = "https://api.getfitter.dk/api";
 const TOKEN_KEY = "jwtToken";
 
 export async function getAllDailyLogs() {
     const token = localStorage.getItem(TOKEN_KEY);
 
-    const response = await fetch(`${API_BASE_URL}/api/dailylogs`, {
+    const response = await fetch(`${API_BASE_URL}/dailylogs`, {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`,

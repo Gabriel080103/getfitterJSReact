@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import styles from "../css/Profile.module.css";
 
-const API_URL = "http://localhost:7070/api/profile/me";
+const API_URL = "https://api.getfitter.dk/api/profile/me";
 
 const emptyProfile = {
     birthDate: "",

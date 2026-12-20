@@ -49,7 +49,37 @@
 .historyFood {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.mealCalories {
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #285f96;
+    margin-top: 12px;
+}
+
+.dailyCalories {
+    margin-top: 15px;
+    padding: 18px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.dailyCalories h3 {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: 1rem;
+}
+
+.dailyCalories h2 {
+    margin: 0;
+    font-size: 1.7rem;
+    color: #285f96;
 }
 
 .historyEmpty {
