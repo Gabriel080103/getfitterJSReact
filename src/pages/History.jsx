@@ -76,20 +76,20 @@ function History() {
                     <div key={foodAmount.id} className={styles.historyFood}>
                       <span>{foodAmount.foodName}</span>
                       <span>
-                        {foodAmount.amount} g · {foodAmount.calories} kcal
+                        {foodAmount.amount} g · {Math.round(foodAmount.calories)} kcal
                       </span>
                     </div>
                   ))}
 
                   <div className={styles.mealCalories}>
-                    I alt: {meal.totalCalories} kcal
+                    I alt: {Math.round(meal.totalCalories)} kcal
                   </div>
                 </div>
               ))}
 
               <div className={styles.dailyCalories}>
                 <h3>Dagens samlede kalorier</h3>
-                <h2>{dailyLog.totalCalories || 0} kcal</h2>
+                <h2>{Math.round(dailyLog.totalCalories || 0)} kcal</h2>
               </div>
             </div>
           ))

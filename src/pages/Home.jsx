@@ -137,7 +137,7 @@ function Home() {
                         <span>{food.foodName}</span>
 
                         <span>
-                          {food.amount} g · {food.calories} kcal
+                          {food.amount} g · {Math.round(food.calories)} kcal
                         </span>
 
                         <button
@@ -151,14 +151,14 @@ function Home() {
                   </div>
 
                   <div className={styles.mealFooter}>
-                    <span>I alt: {meal.totalCalories} kcal</span>
+                    <span>I alt: {Math.round(meal.totalCalories)} kcal</span>
                   </div>
                 </div>
               ))}
 
               <div className={styles.mealCard}>
                 <h3>Dagens samlede kalorier</h3>
-                <h2>{dailyLog?.totalCalories || 0} kcal</h2>
+                <h2>{Math.round(dailyLog?.totalCalories || 0)} kcal</h2>
               </div>
             </section>
 
