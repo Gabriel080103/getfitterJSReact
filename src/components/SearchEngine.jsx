@@ -17,7 +17,6 @@ function SearchEngine({ onFoodAdded }) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Søg efter mad
   async function handleSearch(event) {
     event.preventDefault();
 
@@ -81,14 +80,13 @@ function SearchEngine({ onFoodAdded }) {
     }
   }
 
-  // Beregn kalorier
   const calories = selectedFood?.nutriments?.["energy-kcal_100g"];
 
   return (
     <div>
       <h2>Tilføj mad</h2>
 
-      {/* Søgefelt */}
+      
       <form onSubmit={handleSearch} className={styles.searchForm}>
         <input
           type="text"
@@ -112,11 +110,11 @@ function SearchEngine({ onFoodAdded }) {
         </button>
       </form>
 
-      {/* Fejl og beskeder */}
+     
       {error && <p>{error}</p>}
       {message && <p>{message}</p>}
 
-      {/* Søgeresultater */}
+      
       {loading && <p>Søger efter madvarer...</p>}
 
       <div className={styles.searchResults}>
@@ -144,7 +142,6 @@ function SearchEngine({ onFoodAdded }) {
         ))}
       </div>
 
-      {/* Valgt madvare */}
       {selectedFood && (
         <div>
           <h3>{selectedFood.product_name}</h3>
@@ -163,7 +160,6 @@ function SearchEngine({ onFoodAdded }) {
               : "Ikke oplyst"}
           </p>
 
-          {/* Mængde */}
           <label>
             Mængde i gram
             <input
@@ -173,8 +169,6 @@ function SearchEngine({ onFoodAdded }) {
               onChange={(e) => setGram(e.target.value)}
             />
           </label>
-
-          {/* Måltid */}
           <label>
             Måltid
             <select
@@ -188,7 +182,6 @@ function SearchEngine({ onFoodAdded }) {
             </select>
           </label>
 
-          {/* Gem mad */}
           <button
             className={styles.addButton}
             onClick={handleSave}

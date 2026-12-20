@@ -7,8 +7,7 @@
     gap: 30px;
 }
 
-/* INTRO-SEKTION*/
-
+/* INTRO-SEKTION */
 .intro {
     display: flex;
     justify-content: space-between;
@@ -41,16 +40,7 @@
     gap: 10px;
 }
 
-.date button {
-    padding: 10px 18px;
-    background-color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-/* HOVEDLAYOUT*/
-
+/* HOVEDLAYOUT - CSS GRID */
 .contentGrid {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(260px, 0.8fr);
@@ -58,8 +48,7 @@
     align-items: start;
 }
 
-/* MÅLTIDER*/
-
+/* MÅLTIDER - FLEXBOX */
 .mealsColumn {
     display: flex;
     flex-direction: column;
@@ -126,31 +115,14 @@
     font-size: 11px;
 }
 
-.createMeal {
-    width: 100%;
-    padding: 12px;
-    background-color: #E5EFFB;
-    color: #285F96;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.createMeal:hover {
-    background-color: #d5e5f7;
-}
-
-/*SIDEBAR*/
-
+/* SIDEBAR - FLEXBOX */
 .sidebar {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/*TILFØJ MAD*/
-
+/* TILFØJ MAD */
 .addFood {
     display: flex;
     flex-direction: column;
@@ -319,8 +291,7 @@
     white-space: nowrap;
 }
 
-/* MADVARE OG MÆNGDE*/
-
+/* MADVARE OG MÆNGDE */
 .foodName {
     color: #22354D;
     font-size: 14px;
@@ -392,7 +363,13 @@
     line-height: 1.5;
 }
 
-/* RESPONSIVE DESIGN */
+/* GÆSTEVISNING */
+.guestActions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
 
 .guestButton,
 .guestButtonSecondary {
