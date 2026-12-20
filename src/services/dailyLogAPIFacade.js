@@ -14,8 +14,9 @@ export async function getAllDailyLogs() {
     });
 
     if (!response.ok) {
-        throw new Error("Could not fetch daily logs");
-    }
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || "Kunne ikke hente dine Daglige logs");
+}
 
     return await response.json();
 }

@@ -14,8 +14,9 @@ export async function getAllMeals() {
     });
 
     if (!response.ok) {
-        throw new Error("Could not fetch meals");
-    }
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || "Kunne ikke hente dine meals");
+}
 
     return await response.json();
 }
